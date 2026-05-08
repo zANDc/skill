@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "local": {
+      "type": "streamableHttp",
+      "url": "http://localhost:8563/mcp",
+      "name": "本地开发环境",
+      "env": "dev",
+      "priority": 1
+    }
+  },
+  "routing": {
+    "defaultEnv": "dev",
+    "strategy": "explicit",
+    "requireExplicitTarget": true,
+    "timeout": 15000,
+    "retry": 2,
+    "healthCheck": {
+      "enabled": true,
+      "interval": 30000,
+      "path": "/mcp"
+    }
+  }
+}
